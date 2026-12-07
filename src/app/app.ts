@@ -8,14 +8,21 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  isLoggedIn=true;
-  showBox=true;
-  age:number = null!;
-  status:string = "processing";
-  section='home';
-  toggleBox() { 
-    this.showBox = !this.showBox;
+  value:string="Home";
+  categories='';
+
+  updateCategory(value:string){
+    this.categories=value.toLowerCase();
   }
-  updateAge(event: string) {
-    this.age=Number(event);
-}}
+  items=['HTML','CSS','Javascript'];
+  users=[
+  {name: 'John', age: 30},
+  {name: 'Jane', age: 25},
+  {name: 'Bob', age: 35}
+];
+
+fruits=['Apple','Banana','Orange'];
+removeFruit(i:number){
+  this.fruits.splice(i,1);
+}
+}

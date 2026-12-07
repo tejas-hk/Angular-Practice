@@ -1,52 +1,72 @@
-@if(isLoggedIn) {
-  <h1>Welcome back!</h1>
-} @else {
-  <h1>Please log in.</h1>
+@switch(value){
+  @case("Home"){
+    <h1>Home Page</h1>
+  } 
+  @case("About"){
+    <h1>About Page</h1>
+  } 
+  @case("Contact"){
+    <h1>Contact Page</h1>
+  }
+  @default{
+    <h1>Page Not Found</h1>
+}
 }
 
-<button (click)="toggleBox()">Toggle Box</button>
+<input (input)="updateCategory($event.target.value)" placeholder="Enter category" />
 
-@if(showBox) {
-  <div class="box">
-    This is a box that can be toggled.
+@switch(categories){
+  @case('fruits'){
+    <h1>Fruits Category</h1>
+  } 
+  @case('vegetables'){
+    <h1>Vegetables Category</h1>
+  }
+  @default{
+    <h1>Category Not Found</h1>
+}
+}
+
+@for(item of items ; track $index){
+  <p>{{$index +1}}. {{item}}</p>
+}
+
+@for(user of users ; track user.name){
+  <div>
+    <h4>{{user.name}}</h4>
+    <p>Age: {{user.age}}</p>
   </div>
 }
 
-<input (input)="updateAge($event.target.value)" placeholder="Enter your age" />
+@for(fruit of fruits; track $index ; let i = $index){
+  <p>{{fruit}}</p>
+  <button (click)="removeFruit(i)">Delete</button>
+} 
 
-@if(age >= 18) {
-  <p>You are an adult.</p>
-} @else {
-  <p>You are a minor.</p>
+@for(i of fruits; track $index){
+  <p>Total count : {{$count}}</p>
+  @if($first){
+    <p>First fruit : {{i}}</p>
+  }
+  @else if($last){
+    <p>Last fruit : {{i}}</p>
+  }
+  @else{
+      <p>{{i}}</p>
+  }
 }
 
-@if(status === 'loading') {
-  <p>Loading...</p>
-} @else if(status === 'processing') {
-  <p>Data is being processed.   </p>
-} @else {
-  <p>Error loading data.</p>
+@for( f of fruits ; track $index){
+  <p [style.background] = "$odd ? 'red' : 'yellow' ">
+    {{f}}
+  </p>
 }
 
-@if(age<10) {
-  <p>You are a child.</p>
-} @else if(age>=10 && age<20) {
-  <p>You are a teenager.</p>
-} @else {
-  <p>You are an adult.</p>
-}   
-
-<button (click)="section='home'">Home</button>
-<button (click)="section='about'">About</button>
-<button (click)="section='contact'">Contact</button>
-
-@if(section === 'home') {
-  <h2>Home Section</h2>
-  <p>Welcome to the home section of our application.</p>
-} @else if(section === 'about') {
-  <h2>About Section</h2>
-  <p>This section contains information about our application.</p>
-} @else if(section === 'contact') {
-  <h2>Contact Section</h2>
-  <p>You can reach us through the contact section.</p>
+@for(j of fruits; track $index){
+  <span>Index : {{$index}} |</span>
+  <span>Odd : {{$odd}} |</span>
+  <span>Even : {{$even}} |</span>
+  <span>First : {{$first}} |</span>
+  <span>Last : {{$last}} |</span>
+  <span>Count : {{$count}}</span>
 }
