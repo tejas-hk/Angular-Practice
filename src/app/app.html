@@ -1,24 +1,10 @@
-<h2>Signal</h2>
-<p>Value : {{val}}</p>
-<p>Count : {{count()}}</p>
-<button (click)="count.set(50)">Change Signal</button>
-<button (click)="val++">Change Value</button>
+<h1>Hello, Angular!</h1>
+<button (click)="increment()">Increment</button>
 
-<button (click)="increment()">+</button>
-<button (click)="decrement()">-</button>
-<button (click)="reset()">Reset</button>
-<p>{{num()}}</p>
-<p>{{name()}}</p>
-<p>{{isUser()}}</p>
-<p>{{numbers().join(', ')}}</p>
-<p>{{user().name}}, {{user().age}}</p>
-<button (click)="update()">Update array</button>
-<button (click)="add()">Add to array</button>
+<button (click)="toggle()">Toggle</button>
 
-<button (click)="plus()">Increment Comp </button>
-<p>Comp : {{comp()}}</p>
-<p>Double Comp : {{doubleComp()}}</p>
-<p>Triple Comp : {{tripleComp()}} </p>
+<button (click)="showMessage()">Save</button>
 
-<h1>Full Name : {{fullName()}}</h1>
-<h1>Total : {{total()}}</h1> 
+@if(message()){
+    <p>{{message()}}</p>
+}
