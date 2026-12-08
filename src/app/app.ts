@@ -1,51 +1,24 @@
 import { Component, signal , computed , effect} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { PipeShortNamePipe } from './pipe/pipe-short-name-pipe';
+import { PipeConvertPipe } from './pipe/pipe-convert-pipe';
 // interface User{
 //   name:string;
 //   age:number;
 // }
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet , PipeShortNamePipe , CommonModule , PipeConvertPipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  count = signal(0);
-  isDark=signal(false);
-  message=signal('');
-
-  // constructor() { 
-  //   effect(() => {
-  //     if(this.isDark()){
-  //       document.body.style.backgroundColor = 'black';
-  //       document.body.style.color = 'white';
-  //       console.log('dark mode enabled');
-  //     }
-  //     else{
-  //       document.body.style.backgroundColor = 'white';
-  //       document.body.style.color = 'black';
-  //       console.log('dark mode disabled');  
-  //     }
-  //   });
-  // }
-  toggle(){
-    this.isDark.update(value => !value);
-  }
-  increment() {
-    this.count.update(value => value + 1);
-  }
-
-  constructor() {
-    effect(() => {  
-      if(this.message()){
-        setTimeout(() => {
-          this.message.set('');
-        } ,1000);
-      }});
-    }
-    showMessage() {  
-      this.message.set('Hello World!');
-    }
-
+  lname="tejas";
+  uname="TEJAS";
+  today = new Date();
+  amount=2500;
+  fullName="Tejas GP"; 
+  usd=10;
+  usdtoinr=82.5;
 }
