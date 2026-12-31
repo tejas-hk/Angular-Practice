@@ -7,21 +7,29 @@ import { FormsModule } from '@angular/forms';
 //   age:number;
 // }
 @Component({
-  imports: [RouterOutlet , CommonModule , FormsModule],
+  imports: [RouterOutlet , CommonModule ,],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  userName = "Tejas H K";
-  name = signal("Tejas H K");
-
-  user=signal<{name:string,age:number}>({name:"Tejas H K",age:22});
-
-  updateName(value:string){
-    this.user.update((user)=>({ ...user , name:value}));
+  newTodo=signal('');
+  todos=signal<{text:string ; done:boolean}[]>([]);
+  addTodo(){
+    const text = this.newTodo().trim();
+    if(text == '') return;
+    this.todos.update((todos) => [...todos, { text, done: false }]);
+    this.newTodo.set('');
   }
-  updateAge(){
-    this.user.update((user)=>({ ...user , age:user.age+1}));
+
+
+    toggleTodo(index:number){
+      this.todos.update( todos => 
+        todos.map((todo,i)=>
+        i=== index ? {...todo, done: !todo.done} : todo)
+      );
+  }
+  deleteTodo(index:number){
+    this.todos.update( todos => todos.filter((_, i) => i !== index));
   }
 }
