@@ -1,35 +1,32 @@
 import { Component, signal , computed , effect} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-// interface User{
-//   name:string;
-//   age:number;
-// }
+
 @Component({
-  imports: [RouterOutlet , CommonModule ,],
+  imports: [RouterOutlet , CommonModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  newTodo=signal('');
-  todos=signal<{text:string ; done:boolean}[]>([]);
-  addTodo(){
-    const text = this.newTodo().trim();
-    if(text == '') return;
-    this.todos.update((todos) => [...todos, { text, done: false }]);
-    this.newTodo.set('');
+  count = signal(0);
+  isLoggedIn = signal(false);
+  items=signal<string[]>([
+    "Angular",
+    "React",
+    "Vue"
+  ]);
+  addItem(){
+  this.items.update((items) => [...items, 'Svelte']);
   }
-
-
-    toggleTodo(index:number){
-      this.todos.update( todos => 
-        todos.map((todo,i)=>
-        i=== index ? {...todo, done: !todo.done} : todo)
-      );
+  role=signal<'admin' | 'user'>('user');
+  features=signal<string[]>(['Dashboard', 'Settings']);
+  makeAdmin(){
+    this.role.set('admin');
+    this.features.set(['Dashboard', 'Settings', 'Admin Panel','User Management']);
   }
-  deleteTodo(index:number){
-    this.todos.update( todos => todos.filter((_, i) => i !== index));
+  makeUser(){
+    this.role.set('user');
+    this.features.set(['Dashboard', 'Settings']);
   }
 }
