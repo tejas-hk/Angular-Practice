@@ -1,0 +1,10 @@
+[33mf6037d6[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdeep[m[33m, [m[1;31morigin/pipe[m[33m, [m[1;32mpipe[m[33m)[m pipe
+[33m57562ac[m[33m ([m[1;31morigin/effect[m[33m, [m[1;32meffect[m[33m)[m effect
+[33md02dac6[m[33m ([m[1;31morigin/signal[m[33m, [m[1;32msignal[m[33m)[m signal
+[33me921c2b[m[33m ([m[1;31morigin/switch[m[33m, [m[1;32mswitch[m[33m)[m for switch
+[33m9c78d0c[m[33m ([m[1;31morigin/loop[m[33m, [m[1;32mloop[m[33m, [m[1;32mfor[m[33m)[m loop
+[33m60a26e5[m[33m ([m[1;31morigin/input[m[33m, [m[1;32minput[m[33m, [m[1;32mcounterapp[m[33m)[m input style
+[33me484970[m[33m ([m[1;31morigin/counterapp[m[33m)[m counterapp
+[33m64d5930[m[33m ([m[1;31morigin/binding[m[33m, [m[1;32mbinding[m[33m)[m binding
+[33m5c0c0ee[m[33m ([m[1;31morigin/interpolation[m[33m, [m[1;32mmain[m[33m, [m[1;32minterpolation[m[33m)[m First Practice
+[33m526b9c5[m initial commit

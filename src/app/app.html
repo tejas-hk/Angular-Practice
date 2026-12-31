@@ -1,14 +1,8 @@
-<h1>{{lname | uppercase}}</h1>
-<h1>{{uname | lowercase}}</h1>
+<h1>{{name()}}</h1>
+<h1>Count : {{count()}}</h1>
+<h1>Double Count : {{doubleCount()}}</h1>
+<h1>Price : {{price()}}</h1>
+<h1>Total : {{total()}}</h1>
 
-<p>Short date : {{today | date:'short'}} </p>
-<p>Full date : {{today | date:'fullDate'}} </p>
-
-<p>Dollar : {{amount | currency}}</p>
-<p>Euro : {{amount | currency:'EUR'}}</p>
-<p>INR : {{amount | currency:'INR'}}</p>
-
-<p>Short Name : {{fullName | pipeShortName}}   </p>
-
-<h2>{{usd | currency}}</h2>
-<h2>{{usd | pipeConvert:usdtoinr | currency:'INR'}}</h2>
+<button (click)="updatecount()">Update Count</button>
+<button (click)="updateprice()">Update Price</button>
