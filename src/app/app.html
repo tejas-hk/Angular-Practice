@@ -1,8 +1,13 @@
-<h1>{{name()}}</h1>
-<h1>Count : {{count()}}</h1>
-<h1>Double Count : {{doubleCount()}}</h1>
-<h1>Price : {{price()}}</h1>
-<h1>Total : {{total()}}</h1>
+<input [(ngModel)]="userName" placeholder="Enter your name" />
+<p>>{{userName}}</p>
 
-<button (click)="updatecount()">Update Count</button>
-<button (click)="updateprice()">Update Price</button>
+<input [value]="name()" (input)="name.set($event.target.value)"
+ placeholder="Enter your name" />
+ <p>>{{name()}}</p>
+
+ <input [value]="user().name" (input)="updateName($event.target.value)"
+  placeholder="Enter your name" />"
+  <br><br>
+  <p>updated name : {{user().name}} </p>
+  <p>updated age : {{user().age}} </p>  
+  <button (click)="updateAge()">Update Age</button>
