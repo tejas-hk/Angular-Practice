@@ -1,19 +1,16 @@
 import { Component, signal , computed , effect} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { Child } from './child/child';
+import { Counter } from './core/store/counter';
+import { Userstore } from './core/store/user';
 
 @Component({
-  imports: [RouterOutlet , CommonModule , Child],
+  imports: [RouterOutlet , CommonModule ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  userName:string="Tejas";
-  message:string="";
-  
-  onMessage(msg:string){
-    this.message=msg;
-  } 
+constructor(public counter: Counter, public userStore: Userstore) {
+}
 }

@@ -1,10 +1,19 @@
-<h2>Parent Component</h2>
+<h2>Counter App</h2>
+<p>Current Count : {{ counter.count() }}</p>
+<button (click)="counter.increment()">+</button>
+<button (click)="counter.decrement()">-</button>
+<button (click)="counter.reset()">Reset</button>
 
-<app-child 
-[name]="userName"
-(notify)="onMessage($event)"
-#child></app-child>
-
-<p>Message from child : {{message}}</p> 
-
-<p>Message from child (signal) : {{child.mess()}}</p>
+<br>
+<br>
+<h2>User App</h2>
+@if(userStore.user()){
+  <p>Welcome, {{ userStore.user()!.name }}! </p>
+  @if(userStore.isAdmin()){
+    <p>You are an admin.</p>
+  } 
+  <button (click)="userStore.logout()">Logout</button>
+  }@else{
+    <button (click)="userStore.login('Teja', 'user')">Login</button>
+    <button (click)="userStore.login('GP', 'admin')">Login as Admin</button>
+}
