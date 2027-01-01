@@ -1,19 +1,36 @@
-<h2>Counter App</h2>
-<p>Current Count : {{ counter.count() }}</p>
-<button (click)="counter.increment()">+</button>
-<button (click)="counter.decrement()">-</button>
-<button (click)="counter.reset()">Reset</button>
+<h2>Template-Driven Form + Signal</h2>
 
+<input [ngModel]="name()"
+       (ngModelChange)="name.set($event)"
+       placeholder="Name"/>
 <br>
+
+<input [ngModel]="email()"
+       (ngModelChange)="email.set($event)"
+       placeholder="Email"/>
 <br>
-<h2>User App</h2>
-@if(userStore.user()){
-  <p>Welcome, {{ userStore.user()!.name }}! </p>
-  @if(userStore.isAdmin()){
-    <p>You are an admin.</p>
-  } 
-  <button (click)="userStore.logout()">Logout</button>
-  }@else{
-    <button (click)="userStore.login('Teja', 'user')">Login</button>
-    <button (click)="userStore.login('GP', 'admin')">Login as Admin</button>
-}
+
+<button (click)="submitTemplateForm()">Submit</button>
+
+<p>Name : {{name()}}</p>
+<p>Email : {{email()}}</p>
+
+<hr>
+
+<h2>Reactive Form + Signal</h2>
+
+<form [formGroup]="form">
+
+  <input formControlName="name" placeholder="Name"/>
+  <br>
+
+  <input formControlName="email" placeholder="Email"/>
+  <br>
+
+</form>
+
+<button (click)="submitReactiveForm()">Submit</button>
+
+<p>Signal Value :</p>
+
+<pre>{{userSignals() | json}}</pre>
