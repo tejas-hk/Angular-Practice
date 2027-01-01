@@ -1,34 +1,10 @@
-<h1>{{count()}}</h1>
+<h2>Parent Component</h2>
 
-@if(isLoggedIn()){
-  <h1>Welcome Tejas</h1>
-}@else{
-  <h1>Welcome Guest</h1>
-}
-<button (click)="isLoggedIn.set(true)">Login</button>
-<button (click)="isLoggedIn.set(false)">Logout</button>
+<app-child 
+[name]="userName"
+(notify)="onMessage($event)"
+#child></app-child>
 
-<ul>
-    @for(item of items(); track $index){
-        <li>{{item}}</li>
-    }
-</ul>
+<p>Message from child : {{message}}</p> 
 
-<button (click)="addItem()">Add Item</button>
-
-<h1>Dashboard</h1>
-
-<button (click)="makeAdmin()">Admin</button>
-<button (click)="makeUser()">User</button>
-@if(role() === 'admin'){
-  <h1>Admin dashboard</h1>
-}@else{
-  <h1>User dashboard</h1>
-}   
-
-<h1>Features</h1>
-<ul>
-    @for(feature of features(); track $index){
-        <li>{{feature}}</li>
-    }
-</ul>
+<p>Message from child (signal) : {{child.mess()}}</p>
