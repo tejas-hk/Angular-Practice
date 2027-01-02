@@ -1,36 +1,7 @@
-<h2>Template-Driven Form + Signal</h2>
+<app-card
+[title]="'Card Title'"
+[description]="'This is a description for the card.'">
 
-<input [ngModel]="name()"
-       (ngModelChange)="name.set($event)"
-       placeholder="Name"/>
-<br>
-
-<input [ngModel]="email()"
-       (ngModelChange)="email.set($event)"
-       placeholder="Email"/>
-<br>
-
-<button (click)="submitTemplateForm()">Submit</button>
-
-<p>Name : {{name()}}</p>
-<p>Email : {{email()}}</p>
-
-<hr>
-
-<h2>Reactive Form + Signal</h2>
-
-<form [formGroup]="form">
-
-  <input formControlName="name" placeholder="Name"/>
-  <br>
-
-  <input formControlName="email" placeholder="Email"/>
-  <br>
-
-</form>
-
-<button (click)="submitReactiveForm()">Submit</button>
-
-<p>Signal Value :</p>
-
-<pre>{{userSignals() | json}}</pre>
+  <p>This is coming from the card component.  </p>
+  <button>Click me</button>
+</app-card>
