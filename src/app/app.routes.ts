@@ -1,10 +1,15 @@
-import { Routes } from '@angular/router';
-import { HomeComponent } from './home-component/home-component';
-import { AboutComponent } from './about-component/about-component';
-import { ContactComponent } from './contact-component/contact-component';
+import {Routes} from '@angular/router';
+import {Dashboard} from './dashboard/dashboard';
+import {Profile} from './dashboard/profile/profile'; 
+import {Setting} from './dashboard/setting/setting';
 
-export const routes: Routes = [
-    {path:'',component:HomeComponent},
-    {path:'about',component:AboutComponent},
-    {path:'contact',component:ContactComponent},
+export const routes : Routes = [    
+    {path:'dashboard',
+        component:Dashboard,
+        children:[
+            {path:'profile',component:Profile},
+            {path:'settings',component:Setting}
+        ]
+    },
+    {path:'', redirectTo:'dashboard', pathMatch:'full'}
 ];
