@@ -1,20 +1,17 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Button } from './button/button';
+import { FormField } from './form-field/form-field';
 
 @Component({
-  imports: [CommonModule,Button],
+  imports: [CommonModule, FormField],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  saveData() {
-    console.log('Data saved!');
-  }
-  message="";
-  onSave(msg:string){
-    this.message=msg;
-    console.log(msg); 
+  email='';
+  onEmailChange(value:string){
+    console.log('parent value:', value);
+    this.email=value;
   }
 }

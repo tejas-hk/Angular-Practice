@@ -1,0 +1,10 @@
+label{
+    display:flex;
+    margin-bottom: 0.5rem;  
+}
+input{
+    padding:8px;
+    width:100%;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
