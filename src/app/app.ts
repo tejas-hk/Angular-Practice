@@ -1,22 +1,21 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Login } from './login/login';
-import { Signin } from './login/signin/signin';
-import { Event } from './event/event';
 
 @Component({
-  imports: [Login, Signin, Event],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  name="Angular tutorial";
-  username="GP";
-  isAdmin=true;
-  count=3;
-  getUser(){
-    return "Virat Kohli";
+  name:string="";
+  city:string="";
+  email:string="";
+  updateName(value:string){
+    this.name=value;
   }
-  title=signal("Angular tutorial");
+  getEmail(value:string){
+    this.email=value;
+  }
+
 }
