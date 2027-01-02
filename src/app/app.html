@@ -1,7 +1,5 @@
-<app-card
-[title]="'Card Title'"
-[description]="'This is a description for the card.'">
-
-  <p>This is coming from the card component.  </p>
-  <button>Click me</button>
-</app-card>
+<app-button
+[label]="'Save'"
+(clicked)="onSave($event)">
+</app-button>
+<p>{{message}}</p>
